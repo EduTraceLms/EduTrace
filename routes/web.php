@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SchoolController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\SidebarMenuController ;
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,3 +28,15 @@ Route::get('/schools', function () {
 });
 
 Route::resource('students', StudentController::class);
+
+
+Route::prefix('menus')->group(function () {
+    Route::get('/', [SidebarMenuController ::class, 'index'])->name('menus.index');   // List all menus
+    Route::get('/create', [SidebarMenuController ::class, 'create'])->name('menus.create'); // Show Add Menu form
+    Route::post('/', [SidebarMenuController ::class, 'store'])->name('menus.store'); // Save menu
+    Route::get('/{id}/edit', [SidebarMenuController ::class, 'edit'])->name('menus.edit'); // Edit form
+    Route::put('/{id}', [SidebarMenuController ::class, 'update'])->name('menus.update'); // Update menu
+    Route::delete('/{id}', [SidebarMenuController ::class, 'destroy'])->name('menus.destroy'); // Delete menu
+});
+Route::patch('/menus/{id}/toggle-status', [App\Http\Controllers\SidebarMenuController::class, 'toggleStatus'])->name('menus.toggleStatus');
+

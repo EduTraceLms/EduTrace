@@ -425,7 +425,8 @@
 </head>
 <body>
     <!-- Sidebar -->
-@include('sidebar')
+@include('partials.sidebar')
+
     <!-- Main Content -->
     <div id="content">
         <!-- Topbar -->
