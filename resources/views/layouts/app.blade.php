@@ -94,6 +94,24 @@
             transition: var(--transition);
         }
         
+        /* Breadcrumb */
+        .breadcrumb-bar {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58,59,69,0.08);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+        .breadcrumb-bar .bc-sep { opacity: .6; }
+        .breadcrumb-bar .bc-item { color: #6b7280; text-decoration: none; }
+        .breadcrumb-bar .bc-item:hover { color: var(--primary); }
+        .breadcrumb-bar .bc-current { color: #111827; font-weight: 600; }
+        
         /* Topbar */
         #topbar {
             background-color: #fff;
@@ -422,6 +440,7 @@
             font-weight: bold;
             margin-right: 10px;
         }
+        
     
 </style>
 </head>
@@ -434,17 +453,39 @@
         <!-- Topbar -->
         <div id="topbar">
             <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" class="form-control" placeholder="Search..." style="width: 300px;">
+                <span class="fw-bold" style="font-size: 1.2rem;">
+                    {{ session('school_name', 'School Name') }}
+                </span>
             </div>
+            @php
+                $userName = session('user_name', 'Guest');
+                $userInitials = collect(explode(' ', $userName))->map(fn($n) => mb_substr($n,0,2))->implode('');
+            @endphp
             <div class="user-profile">
-                <div class="user-avatar">AJ</div>
+                <div class="user-avatar">{{ $userInitials }}</div>
                 <div>
-                    <div class="fw-bold">Admin User</div>
-                    <div class="small text-muted">Administrator</div>
+                    <div class="fw-bold">{{ $userName }}</div>
+                    <div class="small text-muted">
+                    @if(session('user_name'))
+                            User
+                        @else
+                            Not logged in
+                        @endif
+                    </div>
                 </div>
+                @if(session('user_name'))
+                    <form action="{{ route('logout') }}" method="POST" style="margin-left: 15px;">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-light" style="margin-left:10px;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                @endif
             </div>
         </div>
+        
+        <!-- Breadcrumb Bar -->
+        <div class="breadcrumb-bar" id="breadcrumbBar"></div>
  <!-- Content Section -->
     <main class="container content-wrapper">
         @yield('content')
@@ -462,7 +503,44 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    
+    <script>
+        // Build breadcrumb from URL; allow blade override via meta data attrs
+        (function() {
+            function titleCase(segment) {
+                return segment.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+            }
+            function buildBreadcrumb() {
+                var el = document.getElementById('breadcrumbBar');
+                if (!el) return;
+                var path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+                var parts = path ? path.split('/') : [];
+                var baseUrl = window.location.origin;
+                var items = [];
+                // Home always first
+                items.push('<a class="bc-item" href="/">Home</a>');
+                var acc = '';
+                for (var i = 0; i < parts.length; i++) {
+                    acc += '/' + parts[i];
+                    var isLast = i === parts.length - 1;
+                    var label = document.body.getAttribute('data-page-title') && isLast
+                        ? document.body.getAttribute('data-page-title')
+                        : titleCase(decodeURIComponent(parts[i]));
+                    if (!label) continue;
+                    if (!isLast) {
+                        items.push('<span class="bc-sep">/</span>');
+                        items.push('<a class="bc-item" href="' + acc + '">' + label + '</a>');
+                    } else {
+                        items.push('<span class="bc-sep">/</span>');
+                        items.push('<span class="bc-current">' + label + '</span>');
+                    }
+                }
+                if (parts.length === 0) {
+                    items.push('<span class="bc-sep">/</span><span class="bc-current">Dashboard</span>');
+                }
+                el.innerHTML = items.join('');
+            }
+            document.addEventListener('DOMContentLoaded', buildBreadcrumb);
+        })();
+    </script>
 </body>
 </html>

@@ -1,3 +1,10 @@
+@php
+    // Redirect to login if not logged in
+    if (!session('user_name')) {
+        header('Location: ' . route('login'));
+        exit;
+    }
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +18,7 @@
 <style>
     
         :root {
-            --primary: #4e73df;
+            --primary:rgb(25, 26, 29);
             --secondary: #6c757d;
             --success: #1cc88a;
             --info: #36b9cc;
@@ -20,7 +27,7 @@
             --light: #f8f9fc;
             --dark: #5a5c69;
             --background: #f8f9fc;
-            --sidebar-bg: #4e73df;
+            --sidebar-bg:rgb(70, 62, 58);
             --sidebar-color: #fff;
             --card-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
             --transition: all 0.15s ease;
@@ -29,7 +36,7 @@
         body {
             background: linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%);
             font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            color: #5a5c69;
+            color:rgb(0, 0, 0);
             min-height: 100vh;
         }
         
@@ -435,12 +442,30 @@
                 <i class="fas fa-search"></i>
                 <input type="text" class="form-control" placeholder="Search..." style="width: 300px;">
             </div>
+            @php
+                $userName = session('user_name', 'Guest');
+                $userInitials = collect(explode(' ', $userName))->map(fn($n) => mb_substr($n,0,2))->implode('');
+            @endphp
             <div class="user-profile">
-                <div class="user-avatar">AJ</div>
+                <div class="user-avatar" style="text-transform:uppercase;">{{ $userInitials }}</div>
                 <div>
-                    <div class="fw-bold">Admin User</div>
-                    <div class="small text-muted">Administrator</div>
+                    <div class="fw-bold" style="text-transform:capitalize;">{{ $userName }}</div>
+                    <div class="small text-muted">
+                        @if(session('user_name'))
+                            User
+                        @else
+                            Not logged in
+                        @endif
+                    </div>
                 </div>
+                @if(session('user_name'))
+                    <form action="{{ route('logout') }}" method="POST" style="margin-left: 15px;">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-light" style="margin-left:10px;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                @endif
             </div>
         </div>
 
@@ -1051,6 +1076,8 @@
         }
     });
 }
+
+
 
     </script>
 </body>

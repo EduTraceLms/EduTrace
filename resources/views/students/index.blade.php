@@ -2,48 +2,12 @@
 
 @section('content')
         <!-- Page Header -->
-        <div class="row mb-4">
-            <div class="col-12">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h4 class="mb-1"><i class="fas fa-school text-gradient me-2"></i>Schools</h4>
-                        <p class="text-muted mb-0">Manage all schools in your Edutrace</p>
-                    </div>
-                </div>
-            </div>
-        </div>
         
-        <div class="card mb-3">
-        <div class="card-header">
-            <button class="btn btn-sm btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#addStudentForm">
+        <div class="d-flex justify-content-end mb-3">
+            <a class="btn btn-sm btn-primary" href="{{ route('students.create') }}" target="_blank">
                 + Add New Student
-            </button>
+            </a>
         </div>
-        <div class="collapse" id="addStudentForm">
-            <div class="card-body">
-                <form method="POST" action="{{ route('students.store') }}">
-                    @csrf
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <label class="form-label">First Name</label>
-                            <input type="text" name="first_name" class="form-control" required>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Last Name</label>
-                            <input type="text" name="last_name" class="form-control" required>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Class</label>
-                            <input type="text" name="class" class="form-control">
-                        </div>
-                    </div>
-                    <div class="mt-3">
-                        <button type="submit" class="btn btn-success">Save</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 
     {{-- Students List --}}
     <div class="card">
@@ -61,22 +25,36 @@
                 <thead>
                     <tr>
                         <th>Sl. No</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
+                        <th>Admission No</th>
+                        <th>Student Name</th>
+                        <th>Gender</th>
                         <th>Class</th>
+                        <th>Section</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($students as $index => $student)
                         <tr>
                             <td>{{ $index + 1 }}</td>
-                            <td>{{ $student->first_name }}</td>
-                            <td>{{ $student->last_name }}</td>
+                            <td>{{ $student->admission_no }}</td>
+                            <td>{{ $student->first_name }} {{ $student->last_name }}</td>
+                            <td>{{ $student->gender }}</td>
                             <td>{{ $student->class }}</td>
+                            <td>{{ $student->section }}</td>
+                            <td>{{ $student->phone_number }}</td>
+                            <td>{{ $student->email }}</td>
+                            <td>
+                                <a href="{{ route('students.show', $student->student_id ?? $student->id) }}" class="btn btn-sm btn-info" title="View" target="_blank">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center">No students found</td>
+                            <td colspan="8" class="text-center">No students found</td>
                         </tr>
                     @endforelse
                 </tbody>

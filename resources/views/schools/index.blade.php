@@ -2,27 +2,15 @@
 
 @section('content')
         <!-- Page Header -->
-        <div class="row mb-4">
-            <div class="col-12">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h4 class="mb-1"><i class="fas fa-school text-gradient me-2"></i>Schools</h4>
-                        <p class="text-muted mb-0">Manage all schools in your Edutrace</p>
-                    </div>
-                    <div class="d-flex">
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#schoolModal">
-                            <i class="fas fa-plus me-1"></i> Add New School
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
         
         <div class="row">
             <div class="col-12">
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="mb-0">Registered Schools</h5>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#schoolModal">
+                            <i class="fas fa-plus me-1"></i> Add New School
+                        </button>
                         <span class="badge bg-primary" id="schools_length"></span>
                     </div>
                     <div class="card-body">

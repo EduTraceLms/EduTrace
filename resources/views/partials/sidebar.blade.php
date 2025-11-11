@@ -1,6 +1,6 @@
 <div id="sidebar">
     <div class="sidebar-brand">
-        <i class="fas fa-graduation-cap"></i> Edutrace
+    <img src="{{ asset('assets/edulogo.png') }}" alt="Edutrace" style="width:40px;"> Edutrace
     </div>
 
     <ul class="sidebar-nav mt-4">
